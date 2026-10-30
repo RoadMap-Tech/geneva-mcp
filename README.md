@@ -232,15 +232,16 @@ Run a single time series forecast through the Geneva Forecasting Engine.
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `data` | `list[float]` | ✅ | — | Time series observations (3–10,000 data points) |
+| `data` | `list[float]` | ✅ | — | Time series observations (1–10,000 data points) |
 | `horizon` | `int` | — | auto | Number of future periods to forecast |
 | `wave_periods` | `list[int]` | — | `[12]` | Seasonal cycle lengths (`12`=monthly, `4`=quarterly, `52`=weekly, `7`=daily) |
 | `confidence_level` | `float` | — | `0.95` | Prediction interval confidence level (0.0–1.0) |
 | `method` | `int` | — | auto | Force a specific method (0–9). Omit to let the Expert System select automatically |
+| `holdout_periods` | `int` | — | — | Hold out the last N data points for out-of-sample evaluation |
+| `holdout_ratio` | `float` | — | engine default | Fraction of data reserved for model evaluation (e.g. `0.2` = 20%) |
+| `strip_leading_zeros` | `bool` | — | `true` | Strip leading zeros before forecasting. Set `false` for intermittent demand (Croston) |
 | `seasonal_transform` | `int` | — | `0` | Seasonal transform: `0`=None, `1`=Seasonal, `2`=MPT |
 | `smoothing` | `bool` | — | `false` | Enable median smoothing for noisy data |
-| `max_periods_factor` | `float` | — | engine default | Fit window cap factor — increase for long series |
-| `holdout_ratio` | `float` | — | engine default | Fraction of data reserved for model evaluation |
 
 **Returns:** A structured multimodal response containing:
 - **Text summary** — Selected model name, accuracy metrics (MAD, MAPE, RMSE), forecast values with prediction intervals, in markdown format ready for agent interpretation

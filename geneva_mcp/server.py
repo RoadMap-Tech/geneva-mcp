@@ -12,7 +12,10 @@ import base64
 import os
 from typing import Optional
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer
+except ImportError:
+    from mcp.server.fastmcp import FastMCP as MCPServer
 from mcp.types import CallToolResult, TextContent, ImageContent
 
 from geneva_forecast import GenevaClient
@@ -22,7 +25,7 @@ from .chart import build_forecast_chart
 
 # ── MCP server instance ─────────────────────────────────────────────
 
-mcp = FastMCP(
+mcp = MCPServer(
     "Geneva Forecasting Engine",
     instructions=(
         "You are connected to the Geneva Forecasting Engine, a high-performance "
@@ -74,6 +77,8 @@ def forecast(
     smoothing: bool = False,
     max_periods_factor: float | None = None,
     holdout_ratio: float | None = None,
+    holdout_periods: int | None = None,
+    strip_leading_zeros: bool = True,
 ) -> CallToolResult:
     """Run the Geneva Forecasting Engine on a time series and return forecast results.
 
@@ -123,7 +128,14 @@ def forecast(
         series. Max: 100.
     holdout_ratio : float, optional
         Fraction of data reserved for model evaluation (e.g., 0.333).
-        Default: engine default (1/3).
+        Mutually exclusive with holdout_periods. Default: engine default (1/3).
+    holdout_periods : int, optional
+        Fixed number of periods to reserve for holdout. The engine converts
+        this to a ratio internally. Mutually exclusive with holdout_ratio.
+    strip_leading_zeros : bool
+        Strip leading zero values from the data before forecasting. Useful
+        for product launch data where early periods have no sales. Holdout
+        calculations use the post-stripped data length. Default: True.
 
     Returns
     -------
@@ -156,6 +168,10 @@ def forecast(
             base_kwargs["max_periods_factor"] = max_periods_factor
         if holdout_ratio is not None:
             base_kwargs["holdout_ratio"] = holdout_ratio
+        if holdout_periods is not None:
+            base_kwargs["holdout_periods"] = holdout_periods
+        if not strip_leading_zeros:
+            base_kwargs["strip_leading_zeros"] = False
 
         # ── Step 1: Run Expert System (method=None → -E flag) ────────
         if method is not None:

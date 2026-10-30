@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "geneva-mcp"
-version = "1.0.5"
+version = "1.0.6"
 description = "Official MCP server for the Geneva Forecasting API"
 readme = "README.md"
 license = "MIT"
@@ -14,7 +14,7 @@ authors = [
 ]
 dependencies = [
     "mcp>=1.0",
-    "geneva-forecast>=1.0.0",
+    "geneva-forecast>=1.0.2",
     "matplotlib>=3.7",
 ]
 keywords = ["mcp", "forecasting", "time-series", "ai-agents", "geneva"]
@@ -28,6 +28,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
     "Operating System :: OS Independent",
     "Typing :: Typed",
@@ -42,6 +43,14 @@ dev = ["build", "twine"]
 [project.urls]
 Homepage = "https://portal.roadmap-tech.com"
 Documentation = "https://portal.roadmap-tech.com/docs"
+Repository = "https://github.com/RoadMap-Tech/geneva-mcp"
+Issues = "https://github.com/RoadMap-Tech/geneva-mcp/issues"
+Changelog = "https://github.com/RoadMap-Tech/geneva-mcp/releases"
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+exclude = ["DEPLOYMENT.md"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["geneva_mcp"]
+core-metadata-version = "2.4"
